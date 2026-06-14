@@ -13,16 +13,16 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 
 	tests := []struct {
 		name        string
-		field       interface{}
+		field       any
 		tags        string
-		vf          func(field interface{})
+		vf          func(field any)
 		expectError bool
 	}{
 		{
 			name:  "default map",
 			field: (map[string]struct{})(nil),
 			tags:  "default",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(map[string]struct{})
 				Equal(t, len(m), 0)
 			},
@@ -31,7 +31,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default map with size",
 			field: (map[string]struct{})(nil),
 			tags:  "default=5",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(map[string]struct{})
 				Equal(t, len(m), 0)
 			},
@@ -40,7 +40,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set map with size",
 			field: (map[string]struct{})(nil),
 			tags:  "set=5",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(map[string]struct{})
 				Equal(t, len(m), 0)
 			},
@@ -49,7 +49,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default slice",
 			field: ([]string)(nil),
 			tags:  "default",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.([]string)
 				Equal(t, len(m), 0)
 				Equal(t, cap(m), 0)
@@ -59,7 +59,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default slice with capacity",
 			field: ([]string)(nil),
 			tags:  "default=5",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.([]string)
 				Equal(t, len(m), 0)
 				Equal(t, cap(m), 5)
@@ -69,7 +69,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set slice",
 			field: ([]string)(nil),
 			tags:  "set",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.([]string)
 				Equal(t, len(m), 0)
 				Equal(t, cap(m), 0)
@@ -79,7 +79,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set slice with capacity",
 			field: ([]string)(nil),
 			tags:  "set=5",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.([]string)
 				Equal(t, len(m), 0)
 				Equal(t, cap(m), 5)
@@ -89,7 +89,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default chan",
 			field: (chan struct{})(nil),
 			tags:  "default",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(chan struct{})
 				Equal(t, len(m), 0)
 				Equal(t, cap(m), 0)
@@ -99,7 +99,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default chan with buffer",
 			field: (chan struct{})(nil),
 			tags:  "default=5",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(chan struct{})
 				Equal(t, len(m), 0)
 				Equal(t, cap(m), 5)
@@ -109,7 +109,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default time.Time",
 			field: time.Time{},
 			tags:  "default",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(time.Time)
 				Equal(t, m.Location(), time.Local)
 			},
@@ -118,7 +118,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default time.Time utc",
 			field: time.Time{},
 			tags:  "default=utc",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(time.Time)
 				Equal(t, m.Location(), time.UTC)
 			},
@@ -127,7 +127,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default time.Time to value",
 			field: time.Time{},
 			tags:  "default=2023-05-28T15:50:31Z",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(time.Time)
 				Equal(t, m.Location(), time.UTC)
 
@@ -141,7 +141,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set time.Time",
 			field: time.Time{},
 			tags:  "set",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(time.Time)
 				Equal(t, m.Location(), time.Local)
 			},
@@ -150,7 +150,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set time.Time utc",
 			field: time.Time{},
 			tags:  "set=utc",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(time.Time)
 				Equal(t, m.Location(), time.UTC)
 			},
@@ -159,7 +159,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set time.Time to value",
 			field: time.Time{},
 			tags:  "set=2023-05-28T15:50:31Z",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(time.Time)
 				Equal(t, m.Location(), time.UTC)
 
@@ -173,7 +173,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set *time.Time to value",
 			field: (*time.Time)(nil),
 			tags:  "set=2023-05-28T15:50:31Z",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(time.Time)
 				Equal(t, m.Location(), time.UTC)
 
@@ -187,7 +187,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default pointer to slice",
 			field: (*[]string)(nil),
 			tags:  "default",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.([]string)
 				Equal(t, len(m), 0)
 			},
@@ -196,7 +196,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set pointer to slice",
 			field: (*[]string)(nil),
 			tags:  "set",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.([]string)
 				Equal(t, len(m), 0)
 			},
@@ -204,7 +204,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default pointer to int",
 			field: (*int)(nil),
 			tags:  "default=5",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(int)
 				Equal(t, m, 5)
 			},
@@ -213,7 +213,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "default pointer to string",
 			field: (*string)(nil),
 			tags:  "default=test",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(string)
 				Equal(t, m, "test")
 			},
@@ -222,7 +222,7 @@ func TestDefaultSetSpecialTypes(t *testing.T) {
 			name:  "set pointer to string",
 			field: (*string)(nil),
 			tags:  "set",
-			vf: func(field interface{}) {
+			vf: func(field any) {
 				m := field.(string)
 				Equal(t, m, "")
 			},
@@ -255,9 +255,9 @@ func TestSet(t *testing.T) {
 
 	tests := []struct {
 		name        string
-		field       interface{}
+		field       any
 		tags        string
-		expected    interface{}
+		expected    any
 		expectError bool
 	}{
 		{
@@ -366,9 +366,9 @@ func TestDefault(t *testing.T) {
 
 	tests := []struct {
 		name        string
-		field       interface{}
+		field       any
 		tags        string
-		expected    interface{}
+		expected    any
 		expectError bool
 	}{
 		{
@@ -513,9 +513,9 @@ func TestEmpty(t *testing.T) {
 
 	tests := []struct {
 		name        string
-		field       interface{}
+		field       any
 		tags        string
-		expected    interface{}
+		expected    any
 		expectError bool
 	}{
 		{

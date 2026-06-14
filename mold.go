@@ -18,8 +18,8 @@ var (
 
 // Transform represents a subset of the current *Transformer that is executing the current transformation.
 type Transform interface {
-	Struct(ctx context.Context, v interface{}) error
-	Field(ctx context.Context, v interface{}, tags string) error
+	Struct(ctx context.Context, v any) error
+	Field(ctx context.Context, v any, tags string) error
 }
 
 // Func defines a transform function for use.
@@ -121,7 +121,7 @@ func (t *Transformer) RegisterAlias(alias, tags string) {
 //
 // NOTES:
 // - this method is not thread-safe it is intended that these all be registered prior to any validation
-func (t *Transformer) RegisterStructLevel(fn StructLevelFunc, types ...interface{}) {
+func (t *Transformer) RegisterStructLevel(fn StructLevelFunc, types ...any) {
 	if t.structLevelFuncs == nil {
 		t.structLevelFuncs = make(map[reflect.Type]StructLevelFunc)
 	}
@@ -136,14 +136,14 @@ func (t *Transformer) RegisterStructLevel(fn StructLevelFunc, types ...interface
 // to an inner type/value.
 //
 // eg. sql.NullString
-func (t *Transformer) RegisterInterceptor(fn InterceptorFunc, types ...interface{}) {
+func (t *Transformer) RegisterInterceptor(fn InterceptorFunc, types ...any) {
 	for _, typ := range types {
 		t.interceptors[reflect.TypeOf(typ)] = fn
 	}
 }
 
 // Struct applies transformations against the provided struct
-func (t *Transformer) Struct(ctx context.Context, v interface{}) error {
+func (t *Transformer) Struct(ctx context.Context, v any) error {
 	orig := reflect.ValueOf(v)
 
 	if orig.Kind() != reflect.Ptr || orig.IsNil() {
@@ -190,7 +190,7 @@ func (t *Transformer) setByStruct(ctx context.Context, parent, current reflect.V
 }
 
 // Field applies the provided transformations against the variable
-func (t *Transformer) Field(ctx context.Context, v interface{}, tags string) (err error) {
+func (t *Transformer) Field(ctx context.Context, v any, tags string) (err error) {
 	if len(tags) == 0 || tags == ignoreTag {
 		return nil
 	}
