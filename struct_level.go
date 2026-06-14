@@ -12,8 +12,8 @@ type StructLevel interface {
 	//
 	// This is used primarily for having the ability to nil out pointer type values.
 	//
-	// NOTE: that is there are several layers of abstractions eg. interface{} of interface{} of interface{} this
-	//       function returns the first interface{}.
+	// NOTE: that is there are several layers of abstractions eg. any of any of any this
+	//       function returns the first any.
 	//
 	Parent() reflect.Value
 

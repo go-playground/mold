@@ -50,7 +50,7 @@ func TestBadValues(t *testing.T) {
 	NotEqual(t, err, nil)
 	Equal(t, err.Error(), "mold: (nil *int)")
 
-	var iface interface{}
+	var iface any
 	err = tform.Struct(context.Background(), iface)
 	NotEqual(t, err, nil)
 	Equal(t, err.Error(), "mold: Struct(nil)")
@@ -192,7 +192,7 @@ func TestBasicTransform(t *testing.T) {
 	NotEqual(t, err, nil)
 	Equal(t, err.Error(), "mold: Field(nil)")
 
-	var iface interface{}
+	var iface any
 	err = set.Field(context.Background(), iface, "test")
 	NotEqual(t, err, nil)
 	Equal(t, err.Error(), "mold: Field(nil)")
@@ -354,7 +354,7 @@ func TestMap(t *testing.T) {
 
 func TestInterface(t *testing.T) {
 	type Test struct {
-		Iface interface{} `s:"default"`
+		Iface any `s:"default"`
 	}
 
 	type Inner struct {
@@ -363,7 +363,7 @@ func TestInterface(t *testing.T) {
 	}
 
 	type Test2 struct {
-		Iface interface{} `s:"default2"`
+		Iface any `s:"default2"`
 	}
 
 	type Inner2 struct {
@@ -408,7 +408,7 @@ func TestInterface(t *testing.T) {
 	NotEqual(t, err, nil)
 
 	type Test3 struct {
-		Iface interface{} `s:"defaultStr"`
+		Iface any `s:"defaultStr"`
 	}
 
 	var tt3 Test3
@@ -418,7 +418,7 @@ func TestInterface(t *testing.T) {
 	Equal(t, tt3.Iface.(string), "default")
 
 	type Test4 struct {
-		Iface interface{} `s:"defaultStr,defaultStr"`
+		Iface any `s:"defaultStr,defaultStr"`
 	}
 
 	var tt4 Test4
@@ -428,7 +428,7 @@ func TestInterface(t *testing.T) {
 	Equal(t, tt4.Iface.(string), "default")
 
 	type Test5 struct {
-		Iface interface{} `s:"defaultStr,error"`
+		Iface any `s:"defaultStr,error"`
 	}
 
 	var tt5 Test5
@@ -439,7 +439,7 @@ func TestInterface(t *testing.T) {
 
 func TestInterfacePtr(t *testing.T) {
 	type Test struct {
-		Iface interface{} `s:"default"`
+		Iface any `s:"default"`
 	}
 
 	type Inner struct {
@@ -471,7 +471,7 @@ func TestInterfacePtr(t *testing.T) {
 	Equal(t, inner.String, "default")
 
 	type Test2 struct {
-		Iface interface{}
+		Iface any
 	}
 
 	var tt2 Test2

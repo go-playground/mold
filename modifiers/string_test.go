@@ -25,7 +25,7 @@ import (
 func TestMultiple(t *testing.T) {
 	assert := require.New(t)
 	conform := New()
-	s := interface{}("JOEYBLOGGS ")
+	s := any("JOEYBLOGGS ")
 
 	err := conform.Field(context.Background(), &s, "trim,lcase")
 	assert.NoError(err)
@@ -71,7 +71,7 @@ func TestEmails(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", tt.Email)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "trim")
 	if err != nil {
 		log.Fatal(err)
@@ -117,7 +117,7 @@ func TestTrimLeft(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "ltrim=%_$#")
 	if err != nil {
 		log.Fatal(err)
@@ -163,7 +163,7 @@ func TestTrimRight(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "rtrim=#_$%")
 	if err != nil {
 		log.Fatal(err)
@@ -209,7 +209,7 @@ func TestTrimPrefix(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "tprefix=pre-")
 	if err != nil {
 		log.Fatal(err)
@@ -255,7 +255,7 @@ func TestTrimSuffix(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "tsuffix=-suffix")
 	if err != nil {
 		log.Fatal(err)
@@ -301,7 +301,7 @@ func TestToLower(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "lcase")
 	if err != nil {
 		log.Fatal(err)
@@ -347,7 +347,7 @@ func TestToUpper(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "ucase")
 	if err != nil {
 		log.Fatal(err)
@@ -393,7 +393,7 @@ func TestSnakeCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "snake")
 	if err != nil {
 		log.Fatal(err)
@@ -439,7 +439,7 @@ func TestTitleCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "title")
 	if err != nil {
 		log.Fatal(err)
@@ -485,7 +485,7 @@ func TestSlugCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "slug")
 	if err != nil {
 		log.Fatal(err)
@@ -531,7 +531,7 @@ func TestNameCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "name")
 	if err != nil {
 		log.Fatal(err)
@@ -607,7 +607,7 @@ func TestUCFirstCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "ucfirst")
 	if err != nil {
 		log.Fatal(err)
@@ -663,7 +663,7 @@ func TestNumCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "strip_alpha")
 	if err != nil {
 		log.Fatal(err)
@@ -710,7 +710,7 @@ func TestNotNumCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "strip_num")
 	if err != nil {
 		log.Fatal(err)
@@ -756,7 +756,7 @@ func TestAlphaCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "strip_num_unicode")
 	if err != nil {
 		log.Fatal(err)
@@ -802,7 +802,7 @@ func TestNotAlphaCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "strip_alpha_unicode")
 	if err != nil {
 		log.Fatal(err)
@@ -848,7 +848,7 @@ func TestPunctuation(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "strip_punctuation")
 	if err != nil {
 		log.Fatal(err)
@@ -894,7 +894,7 @@ func TestCamelCase(t *testing.T) {
 		t.Fatalf("Unexpected value '%s'\n", s)
 	}
 
-	var iface interface{}
+	var iface any
 	err = conform.Field(context.Background(), &iface, "camel")
 	if err != nil {
 		log.Fatal(err)
@@ -924,9 +924,9 @@ func TestString(t *testing.T) {
 
 	tests := []struct {
 		name        string
-		field       interface{}
+		field       any
 		tags        string
-		expected    interface{}
+		expected    any
 		expectError bool
 	}{
 		{
@@ -1081,7 +1081,7 @@ func TestSubStr(t *testing.T) {
 			t.Fatalf("Unexpected value '%s' for tag %s\n", st, test.tag)
 		}
 
-		var iface interface{}
+		var iface any
 		err = conform.Field(context.Background(), &iface, test.tag)
 		if err != nil {
 			log.Fatal(err)
