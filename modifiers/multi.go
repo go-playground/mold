@@ -34,11 +34,11 @@ func setValueInner(field reflect.Value, param string) error {
 		field.SetString(param)
 
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32:
-		value, err := strconv.Atoi(param)
+		value, err := strconv.ParseInt(param, 10, field.Type().Bits())
 		if err != nil {
 			return err
 		}
-		field.SetInt(int64(value))
+		field.SetInt(value)
 
 	case reflect.Int64:
 		var value int64
@@ -50,20 +50,20 @@ func setValueInner(field reflect.Value, param string) error {
 			}
 			value = int64(d)
 		} else {
-			i, err := strconv.Atoi(param)
+			i, err := strconv.ParseInt(param, 10, 64)
 			if err != nil {
 				return err
 			}
-			value = int64(i)
+			value = i
 		}
 		field.SetInt(value)
 
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		value, err := strconv.Atoi(param)
+		value, err := strconv.ParseUint(param, 10, field.Type().Bits())
 		if err != nil {
 			return err
 		}
-		field.SetUint(uint64(value))
+		field.SetUint(value)
 
 	case reflect.Float32, reflect.Float64:
 		value, err := strconv.ParseFloat(param, 64)
