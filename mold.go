@@ -223,8 +223,13 @@ func (t *Transformer) Field(ctx context.Context, v interface{}, tags string) (er
 	return
 }
 
-func (t *Transformer) setByField(ctx context.Context, orig reflect.Value, ct *cTag) (err error) {
-	current, kind := t.extractType(orig)
+func (t *Transformer) setByField(ctx context.Context, orig reflect.Value, ct *cTag) error {
+	current, _ := t.extractType(orig)
+	return t.setByValue(ctx, orig, current, ct)
+}
+
+func (t *Transformer) setByValue(ctx context.Context, orig, current reflect.Value, ct *cTag) (err error) {
+	kind := current.Kind()
 
 	if ct != nil && ct.hasTag {
 		for ct != nil {
@@ -338,9 +343,14 @@ func (t *Transformer) setByMap(ctx context.Context, current reflect.Value, ct *c
 				return err
 			}
 
-			// can be nil when just keys being validated
-			if ct.next != nil {
-				if err := t.setByField(ctx, newVal, ct.next); err != nil {
+			if tags := ct.next; tags != nil {
+				value, kind := t.extractType(newVal)
+				// A final dive after endkeys requests the same struct traversal
+				// as a plain dive on the map, which passes no value tags.
+				if tags.typeof == typeDive && tags.next == nil && kind == reflect.Struct && value.Type() != timeType {
+					tags = nil
+				}
+				if err := t.setByValue(ctx, newVal, value, tags); err != nil {
 					return err
 				}
 			}
