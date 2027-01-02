@@ -601,6 +601,42 @@ func TestDiveKeys(t *testing.T) {
 	NotEqual(t, err, nil)
 }
 
+func TestDiveStructValuesAfterKeys(t *testing.T) {
+	type Item struct {
+		Name string `mold:"trim"`
+	}
+	type Container struct {
+		Items map[string]*Item `mold:"dive,keys,trim,endkeys,dive"`
+	}
+
+	ctx := context.Background()
+	set := New()
+	set.Register("trim", func(ctx context.Context, fl FieldLevel) error {
+		fl.Field().SetString(strings.TrimSpace(fl.Field().String()))
+		return nil
+	})
+
+	item := &Item{Name: " value "}
+	c := Container{Items: map[string]*Item{" key ": item}}
+	Equal(t, set.Struct(ctx, &c), nil)
+	Equal(t, c.Items["key"] == item, true)
+	Equal(t, item.Name, "value")
+
+	items := map[string]Item{" key ": {Name: " value "}}
+	Equal(t, set.Field(ctx, &items, "dive,keys,trim,endkeys"), nil)
+	Equal(t, items["key"].Name, " value ")
+	Equal(t, set.Field(ctx, &items, "dive,keys,trim,endkeys,dive"), nil)
+	Equal(t, items["key"].Name, "value")
+
+	nested := map[string][]Item{" key ": {{Name: " value "}}}
+	Equal(t, set.Field(ctx, &nested, "dive,keys,trim,endkeys,dive"), nil)
+	Equal(t, nested["key"], []Item{{Name: "value"}})
+
+	scalars := map[string]string{" key ": " value "}
+	Equal(t, set.Field(ctx, &scalars, "dive,keys,trim,endkeys,dive"), ErrInvalidDive)
+	Equal(t, set.Field(ctx, item, "dive"), ErrInvalidDive)
+}
+
 func TestStructArray(t *testing.T) {
 	type InnerStruct struct {
 		String string `s:"defaultStr"`
